@@ -1,43 +1,131 @@
-# [GameHub](https://tkashkin.tk/projects/gamehub) [![Build status](https://ci.appveyor.com/api/projects/status/cgw5hc4kos4uvmy9/branch/master?svg=true)](https://ci.appveyor.com/project/tkashkin/gamehub/branch/master) [![Translation status](https://hosted.weblate.org/widgets/gamehub/-/translations/svg-badge.svg)](https://hosted.weblate.org/engage/gamehub/?utm_source=widget)
-Mirrors: [GitHub](https://github.com/tkashkin/GameHub), [codeberg.org](https://codeberg.org/tkashkin/GameHub), [repo.or.cz](https://repo.or.cz/GameHub.git), [git.froggi.es](https://git.froggi.es/tkashkin/gamehub)
+# GameHub Pro
 
-## Overview
-GameHub is a unified library for all your games. It allows you to store your games from different platforms into one program to make it easier for you to manage your games.
+**An ambitious Android PC ecosystem built as a two-person project and based on the GameHub codebase.**
 
-### [Features](https://tkashkin.tk/projects/gamehub/#/features)
-With GameHub, you can:
-* store your games in one place
-* login to multiple platforms
-* install games from the supported sources
-* download game installers, DLCs and bonus content
-* automatically find artwork for games on [SteamGridDB](https://steamgriddb.com)
-* setup emulators and automatically import emulated games
+GameHub Pro aims to bring a complete, flexible PC-style environment to Android devices. The long-term vision is to support full Windows and Linux virtual machines, multiple guest CPU architectures, PC gaming libraries, desktop interaction, and a unified management experience in one Android application.
 
-GameHub also has features like:
-* [Overlays](https://tkashkin.tk/projects/gamehub/#/overlays) — multiple directories applied on top of each other. Each overlay is stored separately and doesn't affect other overlays. Overlays can be useful to manage DLCs and mods
-* [Tweaks](https://github.com/tkashkin/GameHub/wiki/Tweaks) — environment variable and command line overrides that can be applied to games automatically
+> **Project status:** This repository currently contains the inherited GameHub codebase. The Android-focused platform described below is the project vision and development roadmap, not a claim that every listed feature is already implemented or working. Features will be marked as available only after they are built and tested.
 
-GameHub supports:
-* native games for Linux
-* multiple [compatibility layers](https://github.com/tkashkin/GameHub/wiki/Compatibility-layers):
-	- Wine
-	- Proton
-	- DOSBox
-	- RetroArch
-	- ScummVM
-	- [WineWrap](https://www.gog.com/forum/general/adamhms_linux_wine_wrappers_news_faq_discussion/post1) — a set of preconfigured wrappers for [supported games](https://www.gog.com/forum/general/adamhms_linux_wine_wrappers_news_faq_discussion/post3);
-	- custom emulators
-* multiple game platforms:
-	- Steam
-	- GOG
-	- Humble Bundle (including Humble Trove)
-	- itch.io
+## Our vision
 
-## Installation
-See [INSTALL.md](INSTALL.md).
+One Android app. Two operating systems. Four primary guest targets:
 
-## Building
-See [INSTALL.md#Source](INSTALL.md#build-from-source).
+- Windows ARM64
+- Windows x86-64
+- Linux ARM64
+- Linux x86-64
 
-## [Screenshots](https://tkashkin.tk/projects/gamehub/#/screenshots)
-<p align="center"><img src="data/screenshots/light/welcome.png?raw=true" width="49%" /> <img src="data/screenshots/dark/grid.png?raw=true" width="49%" /><img src="data/screenshots/dark/list.png?raw=true" width="49%" /> <img src="data/screenshots/light/grid_controller.png?raw=true" width="49%" /><img src="data/screenshots/light/details.png?raw=true" width="49%" /> <img src="data/screenshots/dark/settings_collection.png?raw=true" width="49%" /><img src="data/screenshots/dark/overlays.png?raw=true" width="49%" /> <img src="data/screenshots/light/install.png?raw=true" width="49%" /><img src="data/screenshots/light/properties.png?raw=true" width="49%" /> <img src="data/screenshots/dark/install_compat.png?raw=true" width="49%" /></p>
+Windows and Linux will run in separate environments with independent virtual machines, storage, settings, and runtime configurations. Where technically supported, shared folders and clipboard integration may allow the environments to exchange files and text.
+
+GameHub Pro is intended for a broad range of Android devices—not only devices with Mali graphics. Compatibility will depend on the device's actual CPU, GPU, drivers, Android version, available memory, storage, and virtualization support.
+
+## Planned features
+
+### Unified launcher and library
+
+- A modern, gaming-oriented home screen inspired by the organization and library experience of GameHub.
+- A unified library for games and applications, with environment, installation state, launch options, and compatibility information.
+- Planned Steam and Epic Games library integrations, subject to supported authentication methods, APIs, and each platform's terms.
+- Clear distinctions between owned, installed, launchable, and actually tested games. Ownership will never be presented as proof of compatibility.
+
+### Windows and Linux environments
+
+- Full Windows guest operating systems rather than relying only on Wine or Proton.
+- Full Linux distributions with graphical desktop environments, package management, and ordinary Linux applications.
+- Separate virtual machines for each operating system and architecture.
+- VM creation, configuration, import, export, cloning, snapshots, backups, and recovery tools where the selected backend supports them.
+- Configurable virtual CPU, memory, storage, display, and networking settings, with safeguards against unsafe resource allocation.
+
+### Runtime Center
+
+A central place to manage virtualization and compatibility components, potentially including:
+
+- QEMU and supported hardware-virtualization backends such as KVM when exposed by the device.
+- CPU emulation components, UEFI firmware, storage controllers, graphics and audio backends, and guest integration tools.
+- Runtime installation, updates, version selection, integrity checks, and diagnostics.
+- User-imported runtime components where licensing and technical compatibility allow.
+
+### Desktop Mode and input
+
+- A PC-style desktop experience with a taskbar, application launcher, windows, file manager, workspaces, and display controls.
+- Automatic Desktop Mode when a physical keyboard and mouse are detected, with user override.
+- Touchscreen interaction for devices without peripherals.
+- An on-screen keyboard enabled by default, appearing when text input is needed, with access to special keys and function keys.
+- Optional controller navigation and configurable controller profiles. A controller will not be required.
+
+### Device, USB, Bluetooth, and shared resources
+
+- Hardware detection for CPU architecture, GPU and driver capabilities, graphics APIs, memory, storage, and available virtualization features.
+- Support investigation across Mali, Adreno, PowerVR, Immortalis, and other Android GPU families.
+- USB and Bluetooth keyboard, mouse, controller, audio, and storage support where Android permissions and the virtualization backend allow it.
+- Shared folders between Android and guest systems, plus shared clipboard support where guest integration makes it possible.
+- Display, audio, networking, and peripheral diagnostics.
+
+### Compatibility and performance
+
+- A Compatibility Center that reports evidence-based results: **Compatible**, **Partially compatible**, **Experimental**, **Unsupported**, or **Not tested**.
+- Performance monitoring for available metrics such as FPS, frame time, CPU, GPU, memory, temperature, storage, and network activity.
+- Per-game settings, display profiles, fullscreen options, and controller configurations.
+- Recovery guidance for failed boots, damaged virtual disks, and runtime problems.
+
+## Important technical limits
+
+GameHub Pro will not promise universal acceleration or compatibility based on a device's marketing name or GPU alone. ARM64 guests may use hardware virtualization only when the Android device, kernel, and selected backend expose and support it. Running x86-64 guests on an ARM Android device will generally require CPU emulation and may be significantly slower.
+
+GPU acceleration, USB/Bluetooth passthrough, microphone forwarding, multiple monitors, suspend/resume, and bridged networking are all dependent on hardware, Android restrictions, drivers, and backend support. Unsupported capabilities must be reported honestly rather than simulated or advertised as working.
+
+Windows installation and activation must follow Microsoft's licensing requirements. Steam, Epic Games, and other third-party services remain subject to their respective terms and technical limitations.
+
+## Development roadmap
+
+The roadmap is a direction, not a promise that every milestone is complete.
+
+1. **Foundation:** inspect and adapt the inherited codebase, establish the Android application architecture, device detection, launcher, VM management, and Runtime Center.
+2. **Linux environments:** investigate and implement Linux ARM64 boot first, then Linux x86-64 through emulation, including storage, networking, and a graphical desktop.
+3. **Windows environments:** investigate Windows ARM64 virtualization and Windows x86-64 emulation, followed by installation, input, storage, graphics, and audio support.
+4. **Desktop Mode:** build the desktop interface, window management, automatic keyboard-and-mouse detection, and touchscreen keyboard.
+5. **Connectivity:** add supported USB and Bluetooth devices, controller support, shared folders, clipboard, and audio integration.
+6. **Gaming libraries:** investigate Steam and Epic integrations, library organization, installation tracking, launch workflows, and compatibility reporting.
+7. **Reliability and advanced tools:** snapshots, backups, recovery, VM import/export, performance monitoring, and expanded networking and display options.
+8. **Testing and release preparation:** validate each operating system and architecture independently, test across different Android devices, fix bugs, and publish only builds whose status is accurately documented.
+
+A proposed first milestone is a usable Linux ARM64 desktop environment with touchscreen input, a physical keyboard and mouse, shared-folder support, and a stable desktop interface. Other targets will follow as their foundations are validated.
+
+## Compatibility policy
+
+Device support is a test result, not an assumption. We aim to support as many Android devices as practical, including different CPU and GPU vendors. A device may support one guest configuration but not another. Results will be recorded separately for each tested device, guest architecture, operating system, runtime, and relevant graphics backend.
+
+Experimental features will not be treated as stable defaults until testing supports that decision. Performance claims will be based on measurements, not invented estimates.
+
+## Project structure and team
+
+GameHub Pro is a **duo project**:
+
+- **Project owner:** the user, responsible for the project direction, priorities, decisions, device testing, feedback, and approvals.
+- **AI development partner:** ChatGPT by OpenAI, assisting with research, technical planning, architecture, documentation, code review, debugging, and test planning.
+
+There is no ten-person development team or hidden group of contributors. The project is planned and coordinated by these two partners. The project owner makes final decisions, and technical work must be checked against the actual repository and test results.
+
+## Credits and acknowledgements
+
+- **GameHub upstream project:** the original project and codebase on which this repository is based. The upstream project, its authors, and its contributors retain credit for their original work.
+- **GameHub Pro project owner:** project concept, product direction, feature priorities, requirements, and hands-on testing.
+- **ChatGPT (OpenAI):** AI-assisted research, planning, documentation, implementation support, and debugging assistance.
+
+GameHub Pro is an independent project. It is not an official release of the original GameHub project, and no endorsement by the upstream maintainers is implied. Third-party names and services belong to their respective owners.
+
+## Upstream project and licensing
+
+This repository includes the upstream GameHub codebase and its existing `COPYING` file, which identifies the GNU General Public License, version 3. Preserve the applicable license and copyright notices when modifying or redistributing covered code. Review the full license and the notices attached to individual files before distributing builds or incorporating additional components.
+
+The original GameHub name, artwork, and icon are upstream project assets. This project intends to retain the original GameHub app icon rather than create a redesigned Pro icon, subject to the applicable rights and license terms. The GameHub Pro name is used to identify this independent fork; it does not imply ownership of upstream trademarks or branding.
+
+## Current status and contributions
+
+This is an early-stage project vision and planning document. Do not assume that planned features are available until the repository contains the implementation and the feature has been tested. Build instructions and supported platforms will be updated when the Android application and its build process are established.
+
+Because this is a two-person project, outside contributions are not part of the current team plan. Bug reports, reproducible test results, and technical feedback may still help us identify issues and improve the project.
+
+---
+
+**GameHub Pro — a shared project to bring a flexible PC experience to Android, built carefully and tested honestly.**
