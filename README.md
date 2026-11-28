@@ -143,3 +143,12 @@ Because this is a two-person project, outside contributions are not part of the 
 ---
 
 **GameHub Pro — a shared project to bring a flexible PC experience to Android, built carefully and tested honestly.**
+
+
+## Android 1.0.0 Pre-Alpha
+
+The Android application is being developed in the separate `android-app/` Gradle project. The inherited `src/` tree is the original Vala/GTK Linux desktop application and is **not** an Android build target.
+
+The first Android Pre-Alpha foundation provides a native device-information screen and a reproducible debug-APK workflow. It is not yet a working PC emulator: Linux/Windows guest boot, runtime installation, Desktop Mode, guest input, shared folders, and Epic Games sign-in/download/launch are not implemented in this build. These features remain gated until their backends are connected and tested.
+
+The configured CI artifact name is `GameHub_Pro_1.0.0.apk`. It is a debug-signed Pre-Alpha artifact, not a production-signed release. A successful Android build must be confirmed in GitHub Actions before an APK is considered available.

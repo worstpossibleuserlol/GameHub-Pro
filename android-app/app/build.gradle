@@ -1,0 +1,33 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.gamehubpro.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.gamehubpro.app"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0-prealpha"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".prealpha"
+            versionNameSuffix "-debug"
+        }
+        release {
+            // Pre-Alpha builds are currently distributed as debug builds.
+            // Do not add a production signing key to the repository.
+            minifyEnabled false
+        }
+    }
+}
