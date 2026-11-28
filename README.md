@@ -76,6 +76,20 @@ GPU acceleration, USB/Bluetooth passthrough, microphone forwarding, multiple mon
 
 Windows installation and activation must follow Microsoft's licensing requirements. Steam, Epic Games, and other third-party services remain subject to their respective terms and technical limitations.
 
+## First milestone branch layout
+
+The first milestone is split into focused work branches so each part can be developed and reviewed separately. All five branches begin from the same documented `master` baseline:
+
+| Branch | Scope |
+|---|---|
+| `milestone-1-foundation` | Android application foundation, device capability detection, and VM/runtime scaffolding |
+| `milestone-1-linux-arm64` | Booting and running a full Linux ARM64 guest with a virtual disk |
+| `milestone-1-desktop-mode` | A usable guest desktop interface, display handling, and desktop interaction |
+| `milestone-1-input-bluetooth` | Touch input, on-screen keyboard, and supported physical or Bluetooth keyboard/mouse input |
+| `milestone-1-shared-folders` | Safe shared-folder access between Android storage and the Linux guest |
+
+These are development workstreams, not completed features. Each branch must be implemented and tested before its work is considered finished. Changes should be reviewed and integrated into `master` only after they are ready. The branches are intentionally separate; hardware-dependent features must be validated on actual devices.
+
 ## Development roadmap
 
 The roadmap is a direction, not a promise that every milestone is complete.
