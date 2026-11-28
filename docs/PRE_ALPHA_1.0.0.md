@@ -45,10 +45,9 @@ These items are not advertised as working. They must be implemented and tested b
 
 ## Build validation log — 2026-11-28
 
-- GitHub Actions run [#46121917380](https://github.com/worstpossibleuserlol/GameHub-Pro/actions/runs/46121917380) completed successfully.
-- Build source commit: `b7e19b06425078936abec09829e68540d79219a0`.
-- Artifact name: `GameHub_Pro_1.0.0.apk`.
-- The downloaded artifact contained the APK with the exact requested filename. Its archive passed ZIP integrity validation.
-- APK SHA-256: `12d85ecf4a87eeeabb8b5eeca6bee57345b6cad562432fd2c0ad598bf20b0fbd`.
-- The APK has not been installed or functionally tested on a physical Android device. The successful CI build proves compilation and artifact upload only.
-- A newer run using the updated Android SDK setup action is being checked separately; it does not change the app source in the successful build above.
+- GitHub Actions run [#46122004382](https://github.com/worstpossibleuserlol/GameHub-Pro/actions/runs/46122004382) completed successfully with the updated Android SDK setup action.
+- Build source commit: `f9c22cc1d970798695a368210641a546d5dd7e79`.
+- Artifact: `GameHub_Pro_1.0.0.apk` (GitHub Actions artifact ID `15254261902`).
+- The downloaded artifact contained the APK with the exact requested filename. The APK was identified as an Android package and passed ZIP integrity validation.
+- APK SHA-256: `f2b6d0cd494de55c461d16c2e650f9c4e36c76b0194365d82e9581a8637507ef`.
+- The APK is debug-signed and has not been installed or functionally tested on a physical Android device. The successful CI build proves compilation and artifact upload only.
